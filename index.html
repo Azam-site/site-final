@@ -1,0 +1,485 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SITE 1101 · Final practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#172038;font:16px/1.5 "Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dde2ee}nav,main{width:min(1080px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:78px;padding:12px 0}strong.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.6px;font-size:20px}button,select,input{font:inherit;color:inherit;border:1px solid #d7ddeb;border-radius:11px;padding:11px 16px;background:white}button,select,label{cursor:pointer}button{font-weight:600;font-size:15px}button:hover,.pick:hover{border-color:#5746d7;background:#f5f4ff}button:disabled{opacity:.45;cursor:default}.tabs{display:flex;background:#f1f2f7;padding:4px;border-radius:13px}.tabs button{background:none;border:0;color:#626981;padding:8px 18px}.tabs .on{background:white;color:#503cc5;box-shadow:0 2px 5px #10104115}main{margin:34px auto 80px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.9px;line-height:1.13}h2{letter-spacing:-.7px;line-height:1.3;font-size:24px}p,small,.dim{color:#606a82}small{font-size:14px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#211d50;color:white;border-radius:22px;padding:36px 40px;margin-bottom:24px}.hero svg{position:absolute;right:0;height:100%;top:0;z-index:-1}.hero p{color:#dad8ff;margin:0}.tag{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:#624cd2;margin-bottom:12px}.hero .tag{color:#b8ffcd}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.box,details{background:white;border:1px solid #e0e4ee;border-radius:18px;padding:26px;box-shadow:0 3px 8px #18245704;margin-bottom:16px}.prime{background:#5a46d8;color:white;border-color:transparent;padding:14px 22px}.prime:hover{background:#4633b9}.wide{width:100%}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.modes button{text-align:left;padding:16px;font-size:17px}.modes small{display:block;font-weight:400;margin-top:5px}.chosen,.pick:has(:checked){border-color:#6651e4;background:#f5f3ff;box-shadow:0 0 0 1px #6651e4}.chosen{color:#4936bc}select{width:100%;margin:6px 0 18px}label{font-weight:600;font-size:15px}.line{border-top:1px solid #e8eaf3;padding:14px 0}.num{color:#6453cc;font:bold 14px Consolas;background:#eeeaff;padding:7px;border-radius:8px;margin-right:10px}.pick{display:flex;align-items:center;gap:13px;border:1px solid #dce0ec;padding:15px;border-radius:12px;margin:10px 0;font-weight:500;font-size:16px}.pick input{accent-color:#5942ce;width:19px;height:19px;flex:none}.quiz{max-width:790px;margin:auto}.bar{background:#e3e5f0;height:7px;border-radius:8px;margin:16px 0 24px;overflow:hidden}.bar div{height:100%;background:#6450dc}.clock{font:bold 20px Consolas,monospace}.good{color:#086642;background:#e5f8ee}.bad{color:#963428;background:#fff1ec}.feedback{padding:16px;border-radius:12px;margin:15px 0;overflow-wrap:anywhere}.feedback p{margin:7px 0 0;color:inherit}summary{font-weight:650;cursor:pointer}details{padding:19px}a{color:#5844c6}input[type=text]{width:100%;margin:6px 0 15px}dt{font-weight:650}dd{margin:3px 0 14px;color:#525e77}.quiz h2{white-space:pre-line}.foot{margin-top:22px}button:focus-visible,input:focus-visible{outline:3px solid #977cf8} @media(max-width:760px){.grid{display:block}.hero{padding:24px}.hero svg{opacity:.27}.box{padding:18px}main{margin-top:18px}.tabs button{padding:7px 10px}.modes button{padding:11px}nav{justify-content:center}.quiz h2{font-size:21px}}
+</style><header><nav><strong class=brand><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#5945d6"/><path d="M7 13L17 8L27 13L17 18Z" fill="#beffda"/><path d="M7 18L17 23L27 18M7 23L17 28L27 23" stroke="white" fill="none" stroke-width="2"/></svg>SITE 1101</strong><div id=tabs class=tabs></div></nav></header><main id=app></main>
+<script>
+const raw=`
+Introduction|01_intro
+Engineering=Designing safe, efficient solutions using scientific principles
+Technology=Practical tools and methods for achieving objectives
+Data=Uninterpreted observations such as a column of numbers
+Information=Observations organized with meaning and context
+Knowledge=Understanding that guides decisions based on interpreted evidence
+Input=Resources entering a system
+Processing=Work that transforms incoming resources
+Output=Result produced by a system
+Feedback=Results fed back to adjust future behavior
+Cybernetics=Study of communication and control in systems, associated with Wiener
+System=Interacting parts organized around a goal
+CBIS=Computer-based information system combining hardware, software, databases, telecommunications, people and procedures
+Procedures=Rules describing how users carry out tasks
+Statistics=Methods for summarizing observations and drawing inferences
+Context=Background that gives an observation its meaning
+
+Binary & logic|02_binary_logic
+Analog=Representation using a continuous range of values
+Digital=Representation using distinct, discrete states
+Bit=One binary digit
+Byte=Group of eight binary digits
+ASCII=Character encoding assigning numbers to letters and symbols
+RGB=Color model combining red, green and blue intensities
+Binary=Base 2 positional notation
+Decimal=Base 10 positional notation
+Hexadecimal=Base 16 notation using 0–9 and A–F
+Two’s complement=Signed encoding where negation flips all bits and adds one at fixed width
+Transistor=Electronic component used as a controlled switch
+Moore’s law=Historical trend of chip transistor counts doubling roughly every two years
+Boolean algebra=Logic of true and false values associated with George Boole
+Truth table=Enumeration of outputs for every possible input combination
+AND=Gate returning one only when both inputs are one
+OR=Gate returning one if at least one input is one
+XOR=Gate returning one when the two inputs differ
+NOT=Gate that reverses a single input
+Carry=Bit transferred to the next more significant place in addition
+Unsigned range=With n bits, integers from 0 through 2ⁿ − 1
+Signed range=With n bits in two’s complement, −2ⁿ⁻¹ through 2ⁿ⁻¹ − 1
+
+Computer hardware|03_hardware
+Motherboard=Main circuit board connecting hardware components
+Von Neumann architecture=Stored-program design sharing memory for data and instructions
+CPU=General-purpose processor that executes instructions
+Control unit=Coordinates operations and directs instruction execution
+ALU=Processor component for arithmetic and logical operations
+Registers=Tiny storage locations holding immediate processor operands and results
+Machine cycle=Fetch, decode, execute, then store
+Clock speed=Number of timing cycles per second in hertz
+Word size=Natural number of bits handled as a unit by a processor
+Core=Processing unit within a CPU capable of executing instructions
+Parallel processing=Simultaneous execution of multiple operations
+Time-sharing=Rapidly alternating CPU time among tasks
+ISA=Instruction set architecture visible to software
+Microarchitecture=Internal hardware design implementing an instruction set
+GPU=Processor suited to many similar operations in parallel
+RAM=Volatile working memory for active programs
+DRAM=Capacitor-based memory requiring periodic refresh
+SRAM=Flip-flop memory retaining bits without refresh while powered
+Cache=Small fast memory keeping frequently needed data near the CPU
+ROM=Nonvolatile memory traditionally used for permanent instructions
+Firmware=Low-level control software stored on a device
+BIOS / UEFI=Startup firmware that initializes hardware and begins booting
+EEPROM=Nonvolatile memory that can be electrically erased and reprogrammed
+HDD=Storage using spinning magnetic platters
+SSD=Storage using flash chips without moving parts
+Sequential access=Reading through preceding records to reach the desired one
+Direct access=Reaching a chosen location without reading all earlier records
+
+Algorithms|04_algorithms
+Algorithm=Finite sequence of precise steps to solve a problem
+Time complexity=Growth in computational work as input increases
+Space complexity=Growth in memory consumption as input increases
+Big O=Notation for an asymptotic upper bound on growth
+Name binding=Associating an identifier with an object or value
+Selection=Choosing a branch according to a condition
+Repetition=Running a block repeatedly using a loop
+Modularization=Splitting a large task into cooperating components
+Recursion=Solving smaller instances through self-calls
+Base case=Stopping condition that returns without another recursive call
+Function=Reusable named operation that may accept inputs and return a result
+Weighted graph=Set of vertices connected by edges with costs
+Dijkstra’s algorithm=Shortest-path method that finalizes the closest unsettled vertex for nonnegative costs
+Relaxation=Improving a distance estimate through a newly considered path
+Priority queue=Structure used to retrieve the next item by priority
+
+Programming & software|05_software
+Programming=Expressing computational steps in an executable language
+Abstraction=Hiding implementation details behind simpler operations
+Syntax=Rules for forming valid expressions and statements
+Semantics=Meaning or behavior of program instructions
+Compiler=Translator producing target code before that code runs
+Interpreter=Runtime that processes and executes program instructions
+Bytecode=Intermediate instructions intended for a virtual machine
+JIT compilation=Translation into machine code during execution
+Machine language=First-generation instructions represented directly in processor encoding
+Assembly=Second-generation symbolic instructions closely tied to hardware
+Third generation=High-level languages such as C or Python
+Fourth generation=Result-oriented languages such as SQL
+Fifth generation=Logic and constraint languages such as Prolog
+System software=Programs that manage resources or support other programs
+Application software=Programs that perform user tasks such as writing reports
+Driver=Software allowing the OS to operate a particular device
+Utility=Software performing maintenance tasks like backups
+Open source=Software licensed to permit source inspection, changes and redistribution
+Operating system=Platform managing files, memory, processes and device access
+Kernel=Privileged core of an operating system
+Multitasking=Managing several active tasks over overlapping periods
+
+Telecommunications & networks|06_networks
+Protocol=Shared rules governing communication
+Attenuation=Signal weakening over distance
+EMI=Disturbance from electromagnetic sources
+Bandwidth=Maximum data transfer capacity
+Throughput=Actual successful data transfer rate
+Latency=Communication delay
+Twisted pair=Pairs of twisted copper conductors
+Coaxial cable=Shielded electrical medium with a central conductor
+Fiber optics=Light transmission immune to electromagnetic interference
+Simplex=Transmission in one direction only
+Half-duplex=Both directions but only one at a time
+Full-duplex=Simultaneous communication in both directions
+Synchronous=Interaction requiring simultaneous participation
+Asynchronous=Messages can be handled at a later time
+PAN=Personal network such as Bluetooth earbuds and a phone
+LAN=Network within a local site such as an office
+MAN=Network spanning a city
+WAN=Network spanning widely separated regions
+MAC address=Interface identifier for local frame delivery
+IP address=Logical address used across networks
+Hub=Repeats incoming signals to all other ports
+Switch=Forwards frames using learned hardware addresses
+Router=Forwards packets between networks using logical addresses
+Modem=Adapts signals to a provider’s transmission medium
+Frame=Data unit delivered over a local link
+Packet=Network-layer unit routed between networks
+Port=Logical endpoint for a network service on a host
+Bus=Topology sharing one backbone cable
+Star=Endpoints connect to a central device
+Ring=Devices form a closed loop
+Mesh=Multiple interconnections provide alternate routes
+Tree=Hierarchical topology with branches
+Line=Chain of devices without a closing loop
+
+Internet & web|07_internet_www
+Internet=Global network of networks
+WWW=Service of linked resources accessed with browsers
+TCP=Reliable ordered transport with retransmission
+UDP=Transport without built-in delivery guarantees
+IPv4=32-bit addressing commonly written in dotted decimal
+IPv6=128-bit addressing using hexadecimal groups
+DNS=Hierarchical service resolving hostnames to addresses
+Static routing=Manually configured paths
+Default routing=Fallback when no more specific route matches
+Dynamic routing=Protocols automatically learn and adjust paths
+Physical layer=OSI 1 transmitting bits as signals
+Data link layer=OSI 2 handling frames and MAC addresses
+Network layer=OSI 3 routing packets using IP
+Transport layer=OSI 4 providing end-to-end services and ports
+Session layer=OSI 5 managing communication dialogues
+Presentation layer=OSI 6 handling encoding, compression and encryption
+Application layer=OSI 7 exposing services such as HTTP and DNS
+Intranet=Internal private network
+Extranet=Restricted access extended to selected outside partners
+VPN=Protected virtual connection across another network
+HTTP=Web request and response protocol
+HTTPS=Web communication protected by TLS
+TLS=Protocol securing transport via encryption
+URL=Locator with a scheme, host and optional path and query
+HTML=Markup describing webpage structure
+XML=Structured documents with custom tags
+JSON=Data exchange using objects, arrays and key-value pairs
+IaaS=Rent infrastructure and manage the operating system
+PaaS=Deploy custom code on a managed platform
+SaaS=Use finished hosted software
+Centralized=One authority controls the system
+Decentralized=Several independent authorities share control
+Distributed=Several computers cooperate on computation
+
+Databases & DBMS|08_databases
+Database=Organized collection of related records
+DBMS=Software managing data storage, retrieval, permissions and recovery
+Index=Lookup structure trading space and write overhead for faster searches
+Binary search=Repeatedly halving an ordered search interval
+B+ tree=Balanced index with data references at leaf level
+Entity=Object represented in a data model
+Attribute=Property of an entity
+Relationship=Association between entities
+Cardinality=Number of permitted associations between entities
+Primary key=Chosen unique non-null identifier for each row
+Foreign key=Reference to a key in a related table or the same table
+Tuple=One record in a relation
+Schema=Structure and constraints of a database
+Normalization=Organizing relations to reduce redundancy and update anomalies
+First normal form=Each field holds a single atomic value
+SQL=Declarative language for relational data
+Selection=Filtering rows by a condition
+Projection=Keeping chosen columns
+Join=Combining related rows across tables
+NoSQL=Nonrelational models including documents and key-value stores
+Transaction=Operations treated as a logical unit
+Commit=Finalize successful transaction changes
+Rollback=Undo an unfinished transaction
+Atomicity=All operations succeed together or none take effect
+ACID consistency=Transactions preserve database constraints
+Isolation=Protection against interference between concurrent transactions
+Durability=Committed changes survive crashes
+CAP consistency=Reads see the latest successful write or an error
+Availability=Every request to a functioning node receives a non-error response
+Partition tolerance=Continued operation despite broken links between nodes
+
+AI & machine learning|09_AI
+Artificial intelligence=Broad field including rule-based reasoning, search and learning
+Machine learning=Learning patterns from data to improve performance
+Deep learning=Learning using multilayer neural networks
+Supervised learning=Training on examples with target labels
+Unsupervised learning=Finding structure without predefined labels
+Regression=Predicting numerical quantities such as prices
+Classification=Predicting categories such as spam or legitimate
+Linear regression=Fitting a straight-line prediction such as y = wx + b
+Ground truth=Observed target used to assess a prediction
+Loss=Error measure minimized during training
+MAE=Mean of absolute prediction errors
+MSE=Mean of squared prediction errors
+RMSE=Square root of the average squared error in original units
+Weight=Coefficient multiplying an input
+Bias=Offset added independently of inputs
+Activation function=Transformation applied after computing a weighted sum plus bias
+Sigmoid=Function 1 / (1 + e⁻ᶻ) mapping finite inputs between zero and one
+Matrix multiplication=Combining rows and columns via sums of paired products
+Transformer=Attention-based architecture used in many language models
+Token=Text unit such as a word fragment
+Embedding=Numerical vector representing a token
+Attention=Mechanism weighting relationships between tokens in context
+CSP=Problem assigning values to variables under constraints
+Backtracking=Undoing failed choices to explore alternatives
+Minimax=Adversarial search alternating maximizing and minimizing decisions
+Reinforcement learning=Learning behavior through actions and rewards
+Agent=Decision maker interacting with an environment
+Reward=Numerical feedback following an action
+Policy=Strategy for selecting actions
+Environment=World in which an agent acts
+
+Systems development|10_SDLC
+SDLC=Structured approach to developing information systems
+Stakeholder=Person or group affected by a project
+Sponsor=Senior supporter securing resources
+Steering committee=Group approving major project decisions
+Project manager=Coordinator of schedule, resources and budget
+Systems analyst=Connects business needs with system solutions
+Business analyst=Examines business processes and value
+Requirements analyst=Elicits and documents user needs
+Infrastructure analyst=Plans networks, servers and technical foundations
+Change management analyst=Helps users adapt to new processes
+Planning=Phase assessing justification, viability and resources
+Analysis=Phase establishing requirements and producing a system proposal
+Design=Phase specifying architecture, interfaces and data structures
+Implementation=Phase of construction, testing, installation and support
+Technical feasibility=Assessment of available skills and technology
+Economic feasibility=Comparison of costs and expected benefits
+Organizational feasibility=Assessment of adoption and organizational fit
+Waterfall=Sequential development completing phases in order
+System prototyping=Refining an early model until it becomes the final system
+Throwaway prototyping=Discarding an exploratory model after learning from it
+Proof of concept=Experiment testing technical possibility
+MVP=Minimum viable product usable by early customers
+Agile=Incremental deliveries driven by feedback
+Scrum=Agile framework organizing work into sprints
+DevOps=Development and operations cooperating through automation and feedback
+Use case diagram=UML view of actors and their goals
+Class diagram=UML view of types, properties and relationships
+Sequence diagram=UML view of messages exchanged over time
+Unit testing=Checking one function in isolation
+Integration testing=Checking interfaces between components
+System testing=Checking the entire integrated product
+UAT=End users verifying business requirements
+Regression testing=Rechecking existing behavior after changes
+XP=Extreme Programming emphasizing practices such as pair programming
+JAD=Joint Application Development workshops for gathering requirements
+
+Ethics, security & logic|11_ethics
+Normalization of deviance=Accepting unsafe practices because earlier attempts avoided disaster
+Single point of failure=One component whose failure disables the whole system
+Consequentialism=Ethical evaluation centered on outcomes
+Deontology=Ethical evaluation centered on duties
+Double effect=Distinguishing intended harm from foreseen side effects
+Deduction=Deriving necessary conclusions using valid rules
+Induction=Generalizing from observed examples to probable conclusions
+Syllogism=Structured argument with two premises and a conclusion
+Falsifiability=Possibility of evidence refuting a claim
+Axiom=Starting assumption of a formal system
+Ambiguity=Multiple interpretations of one instruction
+AI alignment=Making automated objectives and behavior fit human intentions
+ACM Code of Ethics=Professional guidance on honesty, privacy and avoiding harm
+Social engineering=Manipulating people into compromising security
+Phishing=Deceptive messages impersonating trusted parties
+Spear-phishing=Deception tailored to a particular target
+Malware=General category of malicious software
+Virus=Malicious code attached to a host file or program
+Worm=Malware capable of spreading independently
+Trojan horse=Malware disguised as legitimate software
+Ransomware=Malware restricting access and demanding payment
+Spyware=Software secretly collecting information
+Wiper=Malware intended to destroy data
+MITM=Interception of communication between parties
+DoS=Disruption by overwhelming service capacity
+Credential stuffing=Reuse of exposed login combinations on other services
+Brute force=Trying many possible passwords by repeated guessing
+Clickjacking=Hiding an interface action under a misleading visible element
+Typosquatting=Lookalike domains based on typing mistakes
+Botnet=Compromised devices under coordinated control
+Digital hygiene=Routine habits reducing security risks
+MFA=Authentication using distinct types of evidence
+`
+const chapters=raw.trim().split(/\n\s*\n/).map(block=>{let [head,...rows]=block.split('\n'),[name,url]=head.split('|');return {name,url,terms:rows.map(r=>[r.slice(0,r.indexOf('=')),r.slice(r.indexOf('=')+1)])}})
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const bank=[],add=(c,q,yes,no,why)=>bank.push({c,q,yes,no,why})
+const cases=[
+[0,"A thermostat measures the room and switches off the heater at 22°C. Which descriptions fit?",["The reading provides feedback","The heater produces an output"],["The target temperature is an output of the heater","The control loop has no input"],"The controller compares the measured temperature with a target and adjusts heating."],
+[0,"A university replaces paper registration with a portal. Which belong to its CBIS?",["The registration staff","The enrollment policy they follow","The student database"],["An unrelated shop’s inventory"],"People and procedures matter alongside the technical components."],
+[0,"Which examples correctly distinguish levels of understanding?",["A list of unlabeled scores is data","Using a falling average to plan tutoring applies knowledge"],["An unlabeled 81 is knowledge","Adding context turns information into raw data"],"Context creates information. Applying the insight demonstrates knowledge."],
+[1,"Which expressions represent decimal 13?",["1101 in binary","D in hexadecimal"],["1011 in binary","13 in hexadecimal"],"8 + 4 + 1 = 13. Hexadecimal 13 means 16 + 3."],
+[1,"Two inputs are both 1. Which statements hold for a half adder?",["The carry is 1","XOR outputs 0"],["OR outputs 0","The sum bit is 1"],"XOR gives the sum bit and AND gives the carry."],
+[1,"Which claims hold for an 8-bit word?",["It has 256 bit patterns","Its largest unsigned integer is 255"],["Its largest signed two’s complement integer is 128","It contains 8 bytes"],"There are 2⁸ patterns. Signed values run from −128 to 127."],
+[1,"Which statements describe four-bit two’s complement?",["1111 represents −1","1000 represents −8"],["0000 and 1000 both mean zero","0111 represents −7"],"The leftmost place has weight −8 and the remaining places have weights 4, 2 and 1."],
+[2,"A laptop loses power without saving a document. Which normally lose their contents?",["CPU registers","DRAM","SRAM cache"],["SSD"],"Working memory is volatile. Flash retains saved data."],
+[2,"Which upgrades match the workload?",["GPU for many independent matrix operations","SSD to avoid mechanical seek delays"],["HDD for faster CPU registers","More clock cycles to make RAM nonvolatile"],"Parallel arithmetic suits GPUs. Flash drives avoid moving heads."],
+[2,"Which CPU descriptions are correct?",["The control unit coordinates execution","The ALU compares values"],["Clock speed always equals instructions per second","The GPU stores boot firmware for the motherboard"],"An instruction can take multiple cycles and several can also overlap."],
+[2,"Which memory comparisons are accurate?",["DRAM needs periodic refresh","SRAM is common in cache"],["SRAM keeps data with power removed","Tape provides direct access like RAM"],"SRAM uses powered circuits. Tape is sequential."],
+[3,"In a graph A–B costs 7, A–C costs 2 and C–B costs 3. Start at A. Which statements hold?",["C is finalized before B","The best distance to B is 5"],["B must retain its first estimate","The direct edge is optimal"],"Relaxing through C reduces 7 to 2 + 3."],
+[3,"A recursive factorial function stops at zero and calls itself with n − 1. What is true?",["0! must return 1","Negative integers need a guard"],["4! returns 16","Every negative input eventually reaches zero"],"Decrementing a negative integer moves away from zero. 4! is 24."],
+[3,"Which changes illustrate modularization?",["Extracting tax calculation into a reusable function","Splitting billing and reporting into separate modules"],["Renaming a single variable","Changing a loop limit from 4 to 8"],"Modules divide responsibilities into reusable parts."],
+[4,"Which tasks are typically performed by an OS?",["Allocating memory","Scheduling processes","Managing file permissions"],["Writing a student’s essay"],"The OS manages resources and access. Document composition is an application task."],
+[4,"Which claims about language translation are true?",["A compiler may produce machine code before execution","A runtime can compile bytecode while executing"],["An interpreter guarantees no logic errors","All languages require a separate native executable"],"Modern implementations often mix interpretation and compilation."],
+[4,"A program uses length + width for rectangle area. Which observations are justified?",["The expression may be syntactically legal","The intended calculation needs multiplication"],["Compilation must reject the expression","Valid syntax guarantees a correct answer"],"Meaning and syntax are separate concerns."],
+[5,"A link is rated at 100 Mbps, transfers 60 Mb in one second and has 40 ms delay. Which are correct?",["Bandwidth is 100 Mbps","Throughput is 60 Mbps"],["Latency is 60 Mbps","Throughput is 100 MB/s"],"Capacity, delivered rate and delay measure different properties."],
+[5,"Which changes help a campus connect two distant buildings amid heavy electrical interference?",["Use optical fiber","Choose a low-attenuation medium"],["Use a hub to eliminate all electromagnetic noise","Prefer high signal loss"],"Light avoids EMI and low attenuation preserves signal strength."],
+[5,"Which communication examples are correctly classified?",["Walkie-talkies taking turns are half-duplex","A live two-way phone call can be full-duplex"],["Email requires synchronous participation","Broadcast radio is full-duplex"],"Direction and timing are separate classifications."],
+[5,"A company uses a star network with one central switch. Which are true?",["A failed workstation cable normally isolates only that workstation","A failed central switch can disconnect all endpoints"],["Each pair has a dedicated direct link","Traffic must circulate around a closed loop"],"A star depends on its central device."],
+[5,"Which forwarding decisions match the device?",["A switch consults MAC addresses","A router checks the destination IP"],["A hub learns a forwarding table","A modem selects the application by port"],"Local frame forwarding differs from routing across networks."],
+[6,"What happens during a typical first HTTPS visit without cached DNS records?",["DNS helps resolve a host address","TLS protects the web exchange"],["DNS encrypts the page content","The URL path identifies a physical MAC address"],"Name resolution finds the destination. TLS protects data in transit."],
+[6,"For https://learn.example.org/quiz?id=7 which claims are true?",["The host is learn.example.org","The path is /quiz","The query is id=7"],["The scheme is org"],"The scheme precedes the colon. A question mark introduces the query."],
+[6,"A live game can tolerate occasional missed position updates. Which statements apply?",["UDP avoids built-in retransmission delays","TCP is suitable for an ordered file transfer"],["UDP guarantees ordered arrival","TCP operates at the network layer"],"Both are transport protocols. TCP provides ordered reliable delivery."],
+[6,"A team wants to deploy its own code but avoid managing an OS. Which claims hold?",["PaaS fits the requirement","With IaaS the customer typically maintains the guest OS"],["SaaS requires managing physical servers","PaaS only supplies empty hardware"],"A platform hosts your application. SaaS supplies a finished one."],
+[6,"Which OSI assignments are correct?",["Layer 2 handles frames","Layer 4 handles transport ports","Layer 3 handles routing"],["Layer 1 resolves domain names"],"DNS is an application service. The physical layer handles signals."],
+[6,"One company controls a service running across many servers. Which descriptions fit?",["Control is centralized","Computation is distributed"],["Multiple computers prove independent control","Distribution requires a single machine"],"Control and placement of computation are separate properties."],
+[7,"A student may take many courses and each course admits many students. Which design choices make sense?",["A linking enrollment table","A pair of student and course IDs as a key if repeat enrollments are forbidden"],["One comma-separated list in every student row satisfies atomicity","Course ID alone uniquely identifies every enrollment"],"A many-to-many relationship needs one record per association."],
+[7,"What does SELECT name FROM Students WHERE grade > 80 do?",["Projects the name column","Filters rows by grade"],["Includes grade 80","Changes stored grades"],"WHERE selects qualifying rows. SELECT lists output columns."],
+[7,"Which effects might follow adding an index to an often-searched column?",["Faster matching lookups","Extra disk usage","Additional work on insertions"],["Guaranteed removal of duplicate records"],"Index entries must be stored and maintained. Ordinary indexes need not be unique."],
+[7,"Money is debited but a crash occurs before crediting the recipient. Which safeguards are relevant?",["Atomicity prevents a partial completed transfer","Rollback can undo unfinished work"],["Durability requires preserving the uncommitted debit","CAP availability guarantees balanced accounts"],"Both changes belong to one transaction. Durability protects committed results."],
+[7,"Two replicas cannot communicate. Which CAP statements hold during the split?",["Rejecting some requests can protect consistency","Serving both sides may yield stale reads"],["All nodes can guarantee the latest write and availability simultaneously","CAP consistency means checking a GPA constraint"],"During a partition, always responding can conflict with providing the latest value."],
+[7,"Which statements distinguish keys?",["A primary key cannot contain nulls","Multiple rows may reference the same foreign key value"],["Every foreign key must be unique","A primary key can identify two different rows"],"A primary key identifies one row. References may be many-to-one."],
+[8,"A classifier learns from labeled emails. Which descriptions fit?",["Supervised learning","Classification"],["Unsupervised clustering","Regression because it uses numbers internally"],"Labels are supplied and the target is a category."],
+[8,"Prediction errors are +4 and −4. Which are true?",["MAE is 4","RMSE is 4"],["MSE is 0","Mean signed error is 4"],"Signed errors cancel. Squared errors are both 16."],
+[8,"A neuron has inputs 2 and 3, weights 1 and −1, and bias 1. Which are true?",["Its weighted sum including bias is zero","Its sigmoid output is 0.5"],["Its sigmoid output is zero","Its bias is multiplied by 3"],"2 − 3 + 1 = 0. At zero, sigmoid equals 1 / 2."],
+[8,"MAX chooses between moves A and B. MIN can return 2 or 8 after A and 4 or 5 after B. Which are correct?",["A guarantees 2","MAX should choose B"],["A guarantees 8","MIN chooses 5 after B"],"The minima are 2 and 4. MAX selects the larger minimum."],
+[8,"A Sudoku solver reaches a cell with no legal value. Which actions fit backtracking?",["Undo an earlier choice","Try an alternative consistent with constraints"],["Keep all earlier guesses permanently","Ignore the column restriction"],"A dead end requires reconsidering earlier assignments."],
+[8,"Which statements describe transformer language models?",["Embeddings represent tokens numerically","Attention relates tokens using context"],["The next token always has probability one","A fluent statement is guaranteed factual"],"A language model predicts likely continuations from context."],
+[8,"A robot learns to walk by trying steps. Which mappings are correct?",["Robot = agent","Score for moving forward = reward","Learned action strategy = policy"],["The floor = reward"],"The floor belongs to the environment."],
+[9,"During planning, which questions concern feasibility?",["Can our existing servers handle it?","Will savings exceed costs?","Will staff accept the new workflow?"],["Which exact pixel should hold a button?"],"The first three address technical, economic and organizational viability."],
+[9,"A team interviews users before designing screens. Which activities fit analysis?",["Documenting registration rules","Preparing a system proposal"],["Deploying the production system","Installing replacement hardware"],"Analysis establishes what users require."],
+[9,"Which statements about prototypes are correct?",["A throwaway model may be discarded","An evolutionary prototype can become the delivered system"],["Every mock-up must serve real customers","A proof of concept guarantees market demand"],"A prototype explores design. A proof of concept checks feasibility."],
+[9,"A bug fix affects payment processing. Which test labels are correct?",["Checking a tax function alone is unit testing","Rechecking previously working refunds is regression testing","Checking the bank interface is integration testing"],["A programmer testing one function is UAT"],"Acceptance testing involves users assessing business fit."],
+[9,"Which UML choices fit a library project?",["Use case for borrowing goals","Sequence for the order of requests","Class for relationships among books and loans"],["Class for exact timing of exchanged messages"],"Sequence shows interactions over time. Class shows structure."],
+[9,"A client changes priorities every two weeks. Which practices help?",["Short Scrum sprints","Frequent reviews of working increments"],["Locking all requirements permanently","Postponing feedback until deployment"],"Agile methods incorporate feedback while the project evolves."],
+[10,"Which lessons follow from Challenger?",["Earlier successful launches did not prove safety","Cold-weather seal concerns deserved investigation"],["Schedule pressure makes technical warnings irrelevant","Repeated success removes a failure mode"],"Repeated tolerance of risk can normalize unsafe behavior."],
+[10,"All secure systems require authentication. A system requires authentication. Which claims follow?",["The stated requirement is met","Security is not established by this evidence alone"],["The system must be secure","The system must be insecure"],"A necessary condition need not be sufficient."],
+[10,"Which cases illustrate inductive inference?",["Predicting future outages from recent incidents","Estimating reliability from a sample of devices"],["Proving a theorem from axioms","Deriving a conclusion by a valid syllogism"],"Induction supports generalizations from observations."],
+[10,"A targeted email impersonates a dean and demands a password. Which descriptions apply?",["Spear-phishing","Social engineering"],["A self-replicating worm by definition","A network availability attack by definition"],"The attack exploits trust and is tailored to the recipient."],
+[10,"An app maximizes time online by recommending harmful posts. Which concerns apply?",["Its metric may conflict with human well-being","Designers should assess unintended effects"],["Meeting a target proves ethical behavior","Only a software crash could indicate harm"],"An objective can be optimized successfully yet misaligned with human needs."],
+[10,"Which priorities fit Asimov’s fictional laws?",["Protecting humans outranks obeying orders","Obedience outranks self-preservation when humans are safe"],["Self-preservation always comes first","Orders override all human safety duties"],"Human protection comes first, then obedience, then self-preservation."]
+]
+cases.forEach(x=>add(...x))
+const blanks=`
+1|A sensor sends a reading back to adjust heating. Name the system component and the field associated with Wiener.|Component:feedback|Field:cybernetics|The measured result closes a control loop.
+1|Classify an unlabeled value of 82 and a report identifying it as a class average.|Unlabeled value:data|Report:information|The report provides context.
+2|Convert 10110 from binary.|Decimal:22|Hexadecimal:16|16 + 4 + 2 = 22. Group 0001 and 0110 for hex.
+2|Give the two outputs of a half adder for inputs 1 and 1.|Sum bit:0|Carry bit:1|XOR computes the sum and AND computes the carry.
+2|Give the limits of a 5-bit two’s complement integer.|Minimum:-16|Maximum:15|The highest bit has weight −16. The other four sum to 15.
+2|Write −3 using exactly four bits in two’s complement.|Bits:1101|Invert 0011 to 1100 and add one.
+2|How many bits and distinct colors are available with 8 bits per RGB channel? Use digits.|Bits per pixel:24|Colors:16777216|Three channels give 24 bits and 2²⁴ combinations.
+3|Complete the CPU cycle in order. Fetch → ___ → ___ → store.|Second:decode|Third:execute|Interpret the instruction before performing it.
+3|Give the usual RAM technologies as abbreviations.|Main memory:DRAM|CPU cache:SRAM|Capacitor-based DRAM is dense. SRAM is faster.
+3|Which CPU units coordinate instructions and perform arithmetic? Use initials.|Coordination:CU|Arithmetic:ALU|The control unit directs the arithmetic logic unit.
+4|Paths from S to T cost 9 directly or 3 and 4 via A. Find the best cost and intermediate vertex.|Cost:7|Vertex:A|3 + 4 is less than 9.
+4|Compute the factorials.|0!:1|4!:24|The base case is 1. Multiply 4 × 3 × 2 × 1.
+5|Name the language concept governing grammar and the one governing meaning.|Grammar:syntax|Meaning:semantics|A valid expression can still calculate the wrong result.
+5|Give the generation numbers for assembly and SQL in the course classification.|Assembly:2/2GL|SQL:4/4GL|Assembly is symbolic machine language. SQL is declarative.
+6|A 24 MB file takes 4 seconds. Give the file size in megabits and actual throughput in Mbps.|Megabits:192|Mbps:48|24 × 8 = 192. Divide by 4 seconds.
+6|Give the network abbreviations for a phone linked to earbuds and a city-wide network.|Earbuds:PAN|City:MAN|Personal area and metropolitan area describe geographic scope.
+6|Name the forwarding devices using learned MAC addresses locally and IP addresses between networks.|Local:switch|Between networks:router|A switch delivers frames and a router forwards packets.
+6|A 100 Mbps link delivers 35 megabits in half a second. Enter rates in Mbps.|Bandwidth:100|Throughput:70|35 divided by 0.5 gives the delivered rate.
+7|How many bits are in each IP address format?|IPv4:32|IPv6:128|IPv4 has four octets. IPv6 has eight 16-bit groups.
+7|Give OSI layer numbers.|Routing packets:3|Managing sessions:5|Routing belongs to network and dialogues belong to session.
+7|Name the transport protocols by abbreviation.|Reliable ordered stream:TCP|Datagrams without delivery guarantees:UDP|TCP retransmits missing data. UDP does not ensure delivery.
+7|Give the service model abbreviations.|Hosted finished email application:SaaS|Renting virtual machines:IaaS|Applications are ready-made software. Virtual machines are infrastructure.
+8|Fill both SQL keywords. ___ name FROM Students ___ grade > 70|First:SELECT|Second:WHERE|SELECT chooses output columns. WHERE filters rows.
+8|Give the ACID properties that prevent half a transfer and preserve completed payments.|All or nothing:atomicity|Survives crash:durability|An unfinished transfer is undone. A committed transfer persists.
+8|Name the relational algebra operations.|Filter rows:selection|Keep columns:projection|Selection restricts records. Projection restricts fields.
+8|Which transaction commands finalize and undo pending changes?|Finalize:commit|Undo:rollback/roll back|The transaction ends by saving or reversing pending operations.
+9|Errors are −3 and 3. Calculate the average squared error and its square root.|MSE:9|RMSE:3|Both squared errors are 9. Their average is 9 and √9 = 3.
+9|Use y = 2x + 5 for x = 4. The actual value is 15.|Prediction:13|Absolute error:2|2 × 4 + 5 = 13. The distance from 15 is 2.
+9|A neuron receives 2 and 4 with weights 1 and −0.5. The bias is 0.|Weighted sum:0|Sigmoid output:0.5|2 − 2 = 0. Sigmoid at zero is one half.
+9|Multiply a 3 × 2 matrix by a 2 × 4 matrix. Give the resulting dimensions.|Rows:3|Columns:4|The inner dimensions match, leaving the outer dimensions.
+9|MAX chooses A or B. MIN chooses between 1 and 7 after A, or 3 and 4 after B.|Best move:B|Guaranteed score:3|MIN yields 1 or 3. MAX takes 3 by choosing B.
+9|Multiply the matrix with rows [2, 1] and [0, 3] by the column vector [3, 2].|Top entry:8|Bottom entry:6|2 × 3 + 1 × 2 = 8. The other entry is 0 + 3 × 2 = 6.
+10|Name the SDLC phases producing these deliverables.|System proposal:analysis|System specification:design|Requirements precede detailed technical specifications.
+10|Which feasibility categories evaluate investment returns and staff acceptance?|Returns:economic/economic feasibility|Acceptance:organizational/organisational/organizational feasibility/organisational feasibility|Financial benefits differ from organizational readiness.
+10|Give the UML diagram types for object structure and chronological messages.|Structure:class/class diagram|Messages:sequence/sequence diagram|Classes capture static structure. Sequences show interactions.
+10|Name the testing levels for one isolated function and then its interaction with another module.|Isolated:unit/unit testing|Interaction:integration/integration testing|The scope moves from individual behavior to interfaces.
+11|Name the reasoning methods for a necessary conclusion from premises and a probable generalization from examples.|Necessary:deduction/deductive/deductive reasoning|Probable:induction/inductive/inductive reasoning|Observed regularities can support a prediction without guaranteeing it.
+11|Name the malware types for independent propagation and for locking files to demand payment.|Independent spread:worm/worms|Payment demand:ransomware|A worm can spread without a host. Ransomware demands payment.
+11|Which year did Challenger break apart, and which seals failed?|Year:1986|Seals:O-rings/O-ring|Low temperatures impaired the seals. Earlier success did not prove safety.
+`
+for(let row of blanks.trim().split('\n')){let [c,q,...a]=row.split('|'),why=a.pop();bank.push({c:+c-1,q,why,fields:a.map(s=>s.split(':'))})}
+const termCount=chapters.reduce((a,c)=>a+c.terms.length,0)
+const pad=n=>String(n).padStart(2,'0'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function pairs(c){
+ const terms=shuffle(chapters[c].terms),out=[]
+ while(terms.length>=4){
+ let block=terms.splice(0,4),n=Math.random()<.3?1:2
+ const label=([t,d])=>t+' — '+d
+ out.push({c,q:'Which terms are paired with their correct meanings?',yes:block.slice(n).map(label),no:block.slice(0,n).map(([t],i)=>label([t,n===2?block[1-i][1]:terms.length?terms[0][1]:block[1][1]])),why:block.map(label).join('. ')+'.'})
+ }
+ return out
+}
+const modes=['Full semester','Midterm','Final']
+function draw(ids,m,f){
+ const pool=bank.filter(x=>ids.includes(x.c)),pick=(list,n)=>{let a=shuffle(list),r=[];while(r.length<n&&a.length){for(let c of shuffle(ids)){let i=a.findIndex(x=>x.c===c);if(i>=0)r.push(a.splice(i,1)[0]);if(r.length===n)break}}return r}
+ let mc=pick(pool.filter(x=>x.yes),Math.ceil(.74*m))
+ return [...mc,...pick(ids.flatMap(pairs),m-mc.length),...pick(pool.filter(x=>x.fields),f)]
+}
+function build(mode){
+ let a=[0,1,2,3,4],b=[5,6,7,8,9,10]
+ return shuffle(mode===0?[...draw(a,3,2),...draw(b,15,5)]:mode===1?draw(a,18,7):mode===2?draw(b,18,7):draw([mode-3],5,2)).map(x=>({...x,opts:x.yes?shuffle([...x.yes,...x.no]):null}))
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/−/g,'-').replace(/[- ]+/g,' ')}
+function matches(s,key){return key.split('/').some(k=>{if(/^-?\d+(\.\d+)?$/.test(k)){let v=s.trim().replace(/−/g,'-');if(/^\d{1,3}(,\d{3})+$/.test(v))v=v.replaceAll(',','');return /^-?(?:\d+\.?\d*|\.\d+)$/.test(v)&&Number(v)===Number(k)}return norm(k)===norm(s)})}
+function score(x,a=[]){return x.fields?x.fields.reduce((n,[l,k],i)=>n+Number(matches(a[i]||'',k)),0)/x.fields.length:Number(x.yes.length===a.length&&x.yes.every(t=>a.includes(t)))}
+const app=document.querySelector('#app'),tabs=document.querySelector('#tabs')
+let run=null,mode=0,historyList=[],last=null
+try{let saved=JSON.parse(localStorage.site1101v2||'{}');run=saved.run;historyList=saved.historyList||[];last=saved.last}catch{}
+function save(){try{localStorage.site1101v2=JSON.stringify({run,historyList,last})}catch{}}
+function nav(n){tabs.innerHTML=['Practice','Terms','Results'].map((t,i)=>'<button class="'+(n===i?'on':'')+'" onclick="'+['home()','learn()','results()'][i]+'">'+t+'</button>').join('');scrollTo(0,0)}
+const art='<svg viewBox="0 0 410 210" aria-hidden="true"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#9486ec"/></pattern></defs><path fill="url(#dots)" d="M50 0H410V210H50z"/>'+Array.from({length:12},(_,i)=>'<ellipse cx="'+(190+i*12)+'" cy="102" rx="77" ry="110" transform="rotate(38 '+(190+i*12)+' 102)" stroke="'+(i===11?'#b7ffcd':'#9385fc')+'" stroke-width="1.8" fill="none"/>').join('')+'<circle cx="308" cy="54" r="8" fill="#bdffcf"/></svg>'
+function home(m=mode){
+ mode=m;nav(0)
+ app.innerHTML='<section class=hero>'+art+'<div class=tag>Principles of Information Systems</div><h1>Final exam practice</h1><p>11 chapters &nbsp; / &nbsp; '+termCount+' terms &nbsp; / &nbsp; Randomized exams</p></section><div class=grid><section class=box><h2>Choose your exam</h2>'+['Weeks 1–15 · 20% before midterm, 80% after','Weeks 1–7 · Chapters 1–5','Weeks 8–15 · Chapters 6–11'].map((sub,i)=>'<label class=pick><input name=mode type=radio onchange="home('+i+')" '+(m===i?'checked':'')+'><span><b>'+modes[i]+'</b><br><small>'+sub+'</small></span></label>').join('')+'<div class="row foot"><b>25 questions · 50 min</b><button class=prime onclick="start(mode)">Start exam &nbsp; →</button></div></section><aside><section class=box><div class=tag>Exam rules</div><h2>25 points</h2><div class=line><b>18 multiple-answer</b><br><small>Select every correct choice and no others for 1 point.</small></div><div class=line><b>7 fill-in-the-blank</b><br><small>Each blank gets an equal share of its question’s point.</small></div><div class=line><b>One question at a time</b><br><small>No going back. Time runs through refreshes. Review answers after submission.</small></div></section></aside></div><div class="box row"><div><h2>Focus on one chapter</h2><small>7 questions · Untimed · Review after each answer</small></div><div><select id=chapter aria-label="Choose a chapter">'+options()+'</select><button class="wide prime" onclick="start(3+Number(document.querySelector(\'#chapter\').value))">Start chapter practice</button></div></div><small>Independent practice based on <a target=_blank rel=noopener href="https://ada-site.github.io/SITE-1101/course/2026_fall/">SITE 1101 course notes</a>. Scores stay in this browser.</small>'
+}
+function options(){return chapters.map((x,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+x.name+'</option>').join('')}
+function learn(){nav(1);app.innerHTML='<div class=tag>Chapter glossary</div><h1>Study terms</h1><p>'+termCount+' definitions across 11 chapters</p><input type=text id=search placeholder="Search terms and definitions…" aria-label="Search glossary" oninput="filterTerms()"><select aria-label="Chapter" id=scope onchange="filterTerms()"><option value="-1">All chapters</option>'+options()+'</select><section id=list></section>';filterTerms()}
+function filterTerms(){let q=norm(document.querySelector('#search').value),k=+document.querySelector('#scope').value;document.querySelector('#list').innerHTML=chapters.map(({name,url,terms},i)=>{let a=terms.filter(t=>norm(t.join(' ')).includes(q));if(!a.length||k>=0&&i!==k)return '';return '<details '+(q||k>=0?'open':'')+'><summary><span class=num>'+pad(i+1)+'</span>'+name+' · '+a.length+'</summary><dl>'+a.map(([t,d])=>'<dt>'+esc(t)+'</dt><dd>'+esc(d)+'</dd>').join('')+'</dl><a target=_blank rel=noopener href="https://ada-site.github.io/SITE-1101/notes/'+url+'/">Read chapter ↗</a></details>'}).join('')||'<p>No matches. Try a shorter search or choose all chapters.</p>'}
+function start(m,qs=build(m)){run={m,qs,i:0,answers:[],end:m<3?Date.now()+3000000:0};save();show()}
+function title(m){return modes[m]|| (m===14?'Missed questions':chapters[m-3].name)}
+function tick(){if(!run?.end)return;let s=Math.ceil((run.end-Date.now())/1000);if(s<=0){finish(true);return}let clock=document.querySelector('#time');if(clock){clock.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(s<=300)clock.style.color='#af3523'}}
+function show(){
+ tabs.innerHTML='<button onclick="leave()">End attempt</button>';scrollTo(0,0)
+ let {i,qs,m,answers,locked}=run,x=qs[i],a=answers[i]||[],final=i===qs.length-1
+ app.innerHTML='<section class=quiz><div class=row><b>'+title(m)+' &nbsp; · &nbsp; '+(i+1)+' / '+qs.length+'</b><span class=clock id=time>Untimed</span></div><div class=bar><div style="width:'+100*(i+1)/qs.length+'%"></div></div><div class=box><div class=tag>'+(x.fields?'Fill in the blank':'Select all that apply')+' &nbsp; · &nbsp; 1 point</div><h2>'+esc(x.q)+'</h2><div id=inputs>'+(x.fields?x.fields.map(([l],j)=>'<label>'+esc(l)+'<input type=text autocomplete=off spellcheck=false value="'+esc(a[j]||'')+'"></label>').join(''):'<p>Choose every correct option. No partial credit.</p>'+x.opts.map((t,j)=>'<label class=pick><input type=checkbox value="'+j+'" '+(a.includes(t)?'checked':'')+'>'+esc(t)+'</label>').join(''))+'</div>'+(locked?review(x,a):'')+'<div class="row foot"><small>'+(m<3?'Your answer locks when you continue.':'Practice mode')+'</small><button id=next class=prime onclick="advance()">'+(m>=3&&!locked?'Check answer':final?'Submit answers':'Next question →')+'</button></div></div></section>'
+ document.querySelectorAll('#inputs input').forEach(n=>{n.disabled=!!locked;n.oninput=capture});tick()
+}
+function capture(){if(!run||run.locked)return;let x=run.qs[run.i],nodes=[...document.querySelectorAll('#inputs input')];run.answers[run.i]=x.fields?nodes.map(n=>n.value):nodes.filter(n=>n.checked).map(n=>x.opts[n.value]);save()}
+function leave(){if(confirm('Submit now? Unanswered questions will score zero.')&&run)finish(false)}
+function advance(){if(!run)return;tick();if(!run)return;capture();if(!run.locked&&!run.answers[run.i].some(s=>s.trim())&&!confirm('Leave this question blank? You cannot return to it.'))return
+ if(run.end&&Date.now()>=run.end)return finish(true)
+ if(run.m>=3&&!run.locked)run.locked=true
+ else{run.locked=false;if(++run.i>=run.qs.length)return finish(false)}
+ save();show()}
+function review(x,a=[]){let p=score(x,a)
+return '<div class="feedback '+(p===1?'good':'bad')+'"><b>'+p+' / 1 point</b>'+(x.fields?x.fields.map(([l,k],j)=>'<p>'+esc(l)+' · '+(matches(a[j]||'',k)?'✓':'✗')+' Your answer: '+esc(a[j]||'—')+'<br>Expected: '+esc(k.split('/')[0])+'</p>').join(''):'<p>Your choices: '+esc(a.join(' • ')||'—')+'</p><p>Correct: '+esc(x.yes.join(' • '))+'</p>')+'<p>'+esc(x.why)+'</p></div>'}
+function finish(expired){let {qs,answers,m}=run,total=qs.reduce((s,x,i)=>s+score(x,answers[i]),0);last={qs,answers,m,total,expired};historyList.unshift({title:title(m),total,n:qs.length,date:new Date().toLocaleString()});historyList.length=Math.min(historyList.length,15);run=null;save();results()}
+function mistakes(){return last.qs.filter((x,i)=>score(x,last.answers[i])<1)}
+function results(){
+ nav(2);if(!last){app.innerHTML='<section class=box><h2>No attempts yet</h2><button class=prime onclick="home()">Choose an exam</button></section>';return}
+ let {qs,answers,m,total,expired}=last
+ app.innerHTML='<section class=hero>'+art+'<div class=tag>'+title(m)+(expired?' · Time expired':' · Results')+'</div><h1>'+total+' / '+qs.length+' points</h1><p>'+Math.round(100*total/qs.length)+'% · '+mistakes().length+' questions to review</p></section><div class=row><button onclick="home()">New attempt</button>'+(mistakes().length?'<button class=prime onclick="start(14,shuffle(mistakes()))">Retry missed questions</button>':'')+'</div><h2 class=foot>Answer review</h2>'+qs.map((x,i)=>'<details><summary><span class=num>'+pad(i+1)+'</span>'+esc(x.q)+' · '+score(x,answers[i])+'/1</summary><p class=foot>'+chapters[x.c].name+'</p>'+review(x,answers[i])+'</details>').join('')+'<h2 class=foot>Recent attempts</h2>'+historyList.map(h=>'<div class="line row"><b>'+h.title+' · '+h.total+'/'+h.n+'</b><small>'+h.date+'</small></div>').join('')
+}
+setInterval(tick,500);window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});if(run)show();else home()
+</script></html>
